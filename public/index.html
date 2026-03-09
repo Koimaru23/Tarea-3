@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Usuarios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card form-card">
+            <h2>Registrar Nuevo Usuario</h2>
+            <form id="userForm">
+                <div class="form-row">
+                    <input type="text" id="name" placeholder="Nombre" required>
+                    <input type="text" id="lastname" placeholder="Apellido" required>
+                    <input type="text" id="username" placeholder="Usuario" required>
+                    <select id="estado" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                    <input type="email" id="email" placeholder="Correo" required>
+                    <input type="text" id="password" placeholder="Clave" required>
+                    <button type="submit" id="submitBtn" class="btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Usuario</th>
+                        <th>Email</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- Data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Editar Usuario -->
+    <div id="editModal" class="modal">
+        <div class="modal-content card">
+            <h2>Editar Usuario</h2>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-row edit-row">
+                    <input type="text" id="editName" placeholder="Nombre" required>
+                    <input type="text" id="editLastname" placeholder="Apellido" required>
+                    <input type="text" id="editUsername" placeholder="Usuario" required>
+                    <select id="editEstado" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                    <input type="email" id="editEmail" placeholder="Correo" required>
+                    <input type="text" id="editPassword" placeholder="Clave" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
